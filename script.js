@@ -278,4 +278,42 @@ document.addEventListener('DOMContentLoaded', () => {
             syncPreview();
         });
     }
+
+    const revealTargets = document.querySelectorAll([
+        'main .hero-badge',
+        'main .hero-description',
+        'main .btn-primary',
+        'main .section-header',
+        'main .about-card',
+        'main .ambigram-card',
+        'main .types-grid',
+        'main .lab-container',
+        'footer .footer-content'
+    ].join(','));
+
+    revealTargets.forEach((element, index) => {
+        element.classList.add('scroll-reveal');
+
+        if (element.classList.contains('ambigram-card')) {
+            element.style.setProperty('--reveal-delay', `${(index % 3) * 0.12}s`);
+        }
+    });
+
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -8% 0px'
+        });
+
+        revealTargets.forEach((element) => revealObserver.observe(element));
+    } else {
+        revealTargets.forEach((element) => element.classList.add('is-visible'));
+    }
 });
